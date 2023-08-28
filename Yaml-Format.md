@@ -1,5 +1,20 @@
 The file describes the inferential model and predicate i18n translations.
 
+```yaml
+---
+version: "0.1"
+model:
+  assertions:
+    ...
+languages:
+  default:
+    ...
+  it:
+    ...
+  fr:
+    ...
+```
+
 The model consists of a list of assertions whose value is a fuzzy logic expression.
 
 Each predicate (assertions or axioms) is identified by a string.
@@ -24,31 +39,42 @@ Four axioms: `has-strips`, `is-speckled`, `is-mammal`, `is-carnivorous`
 
 
 ```yaml
-tiger:
-  expression:
-    type: and
-    expressions:
-      - type: predicate
-        id: is-predatory
-      - type: predicate
-        id: has-strips
-cheetah:
-  expression:
-    type: and
-    expressions:
-      - type: predicate
-        id: is-predatory
-      - type: predicate
-        id: is-speckled
-is-predatory:
-  expression:
-    type: and
-    expressions:
-      - type: predicate
-        id: is-mammal
-      - type: predicate
-        id: is-carnivorous
-
+model:
+  tiger:
+    expression:
+      type: and
+      expressions:
+        - type: predicate
+          id: is-predatory
+        - type: predicate
+          id: has-strips
+  cheetah:
+    expression:
+      type: and
+      expressions:
+        - type: predicate
+          id: is-predatory
+        - type: predicate
+          id: is-speckled
+  is-predatory:
+    expression:
+      type: and
+      expressions:
+        - type: predicate
+          id: is-mammal
+        - type: predicate
+          id: is-carnivorous
+language:
+  default:
+    is-carnivorous: "The animal is carnivorous"
+    is-mamal: "The animal is a mamal"
+    is-carnivorous: "The animal is carnivorous"
+    is-predatory: "The animal is predatory"
+    is-speckled: "The animal is speckled"
+    is-speckled: "The animal is speckled"
+    has-strips: "The animal has strips"
+    cheetah: "The animal is a cheetah"
+    tiger: "The animal is a tiger"
 ```
 
 ## Predicate Node
