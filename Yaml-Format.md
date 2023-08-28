@@ -118,6 +118,56 @@ expression:
   id: is-mammal
 ```
 
+## isCertain Node
+
+Attributes:
+
+- `type`: `isCertain`
+- `expression`: the node expression
+
+The `isCertain` operator is a hedges that modifies the truth value reinforcing false and true `y = |1 - a * 2)|`.
+
+E.g.
+```yaml
+type: isCertain
+expression:
+  type: predicate
+  id: is-mammal
+```
+
+## isCertainTrue Node
+
+Attributes:
+
+- `type`: `isCertainTrue`
+- `expression`: the node expression
+
+The `isCertainTrue` operator is a hedges that modifies the truth value reinforcing true `y = max(0, a * 2 - 1)`.
+
+E.g.
+```yaml
+type: isCertainTrue
+expression:
+  type: predicate
+  id: is-mammal
+```
+
+## isCertainFalse Node
+
+Attributes:
+
+- `type`: `isCertainFalse`
+- `expression`: the node expression
+
+The `isCertainFalse` operator is a hedges that modifies the truth value reinforcing false `y = max(0, 1 - a * 2)`.
+
+E.g.
+```yaml
+type: isCertainFalse
+expression:
+  type: predicate
+  id: is-mammal
+```
 
 ## And Node
 
