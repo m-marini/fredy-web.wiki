@@ -1,4 +1,4 @@
-The file describes the inferential model.
+The file describes the inferential model and predicate i18n translations.
 
 The model consists of a list of assertions whose value is a fuzzy logic expression.
 
@@ -118,22 +118,6 @@ expression:
   id: is-mammal
 ```
 
-## Very Node
-
-Attributes:
-
-- `type`: `very`
-- `expression`: the node expression
-
-The `very` operator is a hedges that modifies the truth value reinforcing the very true values `y = x^2`.
-
-E.g.
-```yaml
-type: very
-expression:
-  type: predicate
-  id: is-mammal
-```
 
 ## And Node
 
@@ -178,17 +162,39 @@ expressions:
     id: is-carnivorous
 ```
 
+## Xor Node
+
+Attributes:
+
+- `type`: `xor`
+- `expressions`: list of expression
+
+The operator `xor` performs the operation of logical exclusive disjunction of the expressions returning false when all the expressions are false.
+
+In fuzzy logic it returns the maximum value of the single expression truth `y = max(min(x1, 1-x2, ..., 1-xn), min(1-x1, x2, ..., 1-xn), ..., min(1-x1, 1-x2, ..., xn))`
+
+E.g.
+
+```yaml
+type: xor
+expressions:
+  - type: predicate
+    id: is-mammal
+  - type: predicate
+    id: is-carnivorous
+```
+
 ## Iff Node
 
 Attributes:
 
 - `type`: `iff`
-- `expression1`: first expression
-- `expression2`: second expression
+- `antecedent`: antecedent expression
+- `consequent`: consequent expression
 
 The `iff` operator performs the logical 'if and only if' operation on the two expressions then returns true only if the two expressions have the same value.
 
-In fuzzy logic it returns `y = 1 - |a - b|`
+In fuzzy logic it returns `y = max(min(x, y), min(1-x, 1-y))`
 
 E.g.
 
