@@ -280,22 +280,46 @@ negation:
     id: is-carnivorous
 ```
 
-## isTrue Node
+## Truth Node
 
 Attributes:
 
-- `type`: `isTrue`
+- `type`: `truth`
 - `assertion`: the assertion expression
 - `negation`: the negation expression
 
-The `isTrue` operator computes the truth value between the assertion expression and negation expression then returns true when the assertion is true and the negationis false.
+The `truth` operator computes the truth value between the assertion expression and negation expression then returns true when the assertion is true and the negation is false.
 
 In fuzzy logic it returns `y = min(a, 1 - b)`
 
 E.g.
 
 ```yaml
-type: isTrue
+type: truth
+assertion:
+  - type: predicate
+    id: is-mammal
+negation:
+  - type: predicate
+    id: is-carnivorous
+```
+
+## Falsity Node
+
+Attributes:
+
+- `type`: `falsity`
+- `assertion`: the assertion expression
+- `negation`: the negation expression
+
+The `truth` operator computes the truth value between the assertion expression and negation expression then returns true when the assertion is false and the negation is true.
+
+In fuzzy logic it returns `y = min(1 - a, b)`
+
+E.g.
+
+```yaml
+type: falsity
 assertion:
   - type: predicate
     id: is-mammal
