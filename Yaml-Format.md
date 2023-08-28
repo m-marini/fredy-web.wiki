@@ -27,7 +27,7 @@ The model is composed of an object whose properties are the assertions.
 
 The assertion has an expression property defined by a fuzzy logic tree.
 
-fuzzy logic tree nodes have the main `type` property which determines the type of operator and characteristic properties of each operator.
+Fuzzy logic tree nodes have the main `type` property which determines the type of operator and characteristic properties of each operator.
 
 ## Example
 
