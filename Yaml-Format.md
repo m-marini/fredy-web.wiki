@@ -200,10 +200,10 @@ E.g.
 
 ```yaml
 type: iff
-expression1:
+antecedent:
   - type: predicate
     id: is-mammal
-expression2:
+consequent:
   - type: predicate
     id: is-carnivorous
 ```
@@ -213,65 +213,65 @@ expression2:
 Attributes:
 
 - `type`: `implies`
-- `expression1`: first expression
-- `expression2`: second expression
+- `antecedent`: antecedent expression
+- `consequent`: consequent expression
 
 The `implies` operator performs the logical 'implies' operation on the two expressions then returns false only if the first expressions is true and the second expression is false.
 
-In fuzzy logic it returns `y = min(1 - a + b, 1)`
+In fuzzy logic it returns `y = max(1-a, b)`
 
 E.g.
 
 ```yaml
 type: implies
-expression1:
+antecedent:
   - type: predicate
     id: is-mammal
-expression2:
+consequent:
   - type: predicate
     id: is-carnivorous
 ```
 
-## IsParadox Node
+## IsAntinomy Node
 
 Attributes:
 
-- `type`: `isParadox`
+- `type`: `isAntinomy`
 - `assertion`: the assertion expression
 - `negation`: the negation expression
 
-The `isParadox` operator computes the paradox truth value between the assertion expression and negation expression then returns true when both the expression are true.
+The `isAntinomy` operator computes the antinomy truth value between the assertion expression and negation expression then returns true when both the expression are true.
 
 In fuzzy logic it returns `y = max(0, a + b - 1)`
 
 E.g.
 
 ```yaml
-type: isParadox
+type: isAntinomy
 assertion:
   - type: predicate
     id: is-mammal
 negation:
   - type: predicate
-    id: is-carnivorous
+    id: is-bird
 ```
 
-## IsCertain Node
+## Certainty Node
 
 Attributes:
 
-- `type`: `isCertain`
+- `type`: `certainty`
 - `assertion`: the assertion expression
 - `negation`: the negation expression
 
-The `isCertain` operator computes the certain truth value between the assertion expression and negation expression then returns true when the assrtion is opposite the negation.
+The `certainty` operator computes the certainty truth value between the assertion expression and negation expression then returns true when the assertion is opposite the negation.
 
-In fuzzy logic it returns `y = max(0, 1 - abs(1 - a - b))`
+In fuzzy logic it returns `y = max(min(assertion, 1 - negation), min(1 - assertion, negation))`
 
 E.g.
 
 ```yaml
-type: isCertain
+type: certainty
 assertion:
   - type: predicate
     id: is-mammal
